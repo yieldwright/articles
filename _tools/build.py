@@ -39,7 +39,7 @@ def page(path, title, desc, body, article=None):
     if article:
         ld = '<script type="application/ld+json">' + json.dumps({
             "@context": "https://schema.org", "@type": "Article", "headline": title,
-            "description": desc, "dateModified": "2026-12-08",
+            "description": desc, "dateModified": article if isinstance(article, str) else "2026-12-08",
             "author": {"@type": "Person", "name": "Marvin Braxton"},
             "publisher": {"@type": "Organization", "name": "Yieldwright", "url": MAIN},
             "mainEntityOfPage": url}) + '</script>'
@@ -207,9 +207,61 @@ body = hero("Choosing help", title, "A full-service manager runs the whole renta
 </div></article>'''
 ARTICLES.append((slug, title, desc, "Choosing help", body))
 
+# ---------------------------------------------------------------- Galveston earnings
+slug = "galveston-vacation-house-earnings"
+title = "What does a Galveston vacation house earn on Airbnb?"
+desc = "What the middle and top-quarter Galveston houses earned on Airbnb in the last 12 months, by bedroom count, with beachfront vs not."
+body = hero("Galveston &middot; Market", title, "Over the last 12 months, the middle 3-bedroom Galveston house on Airbnb earned about $32,800 and the middle 4-bedroom about $48,000, before cleaning fees. The top quarter earned much more, and among 3- and 4-bedroom houses off the beach, they charged more a night and still booked more of their nights.") + f'''
+<article><div class="wrap">
+<h2>Where these numbers come from</h2>
+<p>I pulled the Galveston Island Airbnb listings in PriceLabs Market Dashboards for the 12 months ending Nov 30, 2026: 4,009 listings. I kept the 1,096 that Airbnb lists as an &ldquo;Entire home&rdquo; and that were open at least 292 nights (about 80% of the year), were not flagged as new listings and earned something. Condos, townhouses, cottages, bungalows, guesthouses and other listing types are left out.</p>
+<p>All figures are estimates. They count nightly rate only, before cleaning fees, so they will usually read lower than your own totals, which include cleaning fees. &ldquo;The middle&rdquo; means the median: half the houses earned more, half earned less. &ldquo;Top quarter&rdquo; is the line the best-earning 25% of houses sit above. &ldquo;Nightly rate&rdquo; here means what a house earned per booked night.</p>
+
+<h2>What a Galveston house earns, by bedroom count</h2>
+<div class="table-scroll"><table>
+<tr><th>Bedrooms</th><th>Houses</th><th>The middle earned</th><th>Top quarter starts at</th><th>Middle occupancy</th><th>Middle nightly rate</th></tr>
+<tr><td>2</td><td>224</td><td>$26,200</td><td>$36,100</td><td>52%</td><td>$156</td></tr>
+<tr><td>3</td><td>402</td><td>$32,800</td><td>$47,600</td><td>45%</td><td>$230</td></tr>
+<tr><td>4</td><td>257</td><td>$48,000</td><td>$71,700</td><td>45%</td><td>$326</td></tr>
+<tr><td>5</td><td>110</td><td>$78,200</td><td>$109,500</td><td>47%</td><td>$512</td></tr>
+</table></div>
+<p>Each figure is its own middle, so occupancy, nightly rate and open nights will not multiply out exactly to the earnings figure. Occupancy here means the share of open nights that were booked.</p>
+<p>Across 2 to 5 bedrooms, the middle house was booked between 45% and 52% of the nights it was open. The jump from the middle to the top quarter is roughly $10,000 a year for a 2-bedroom and more than $20,000 for a 4-bedroom.</p>
+
+<h2>Beachfront houses earn much more</h2>
+<p>Among 3-bedroom houses, the 38 the data marks as beachfront had a middle of $50,900. The 364 that are not had a middle of $32,000. That is about 59% more.</p>
+<p>Among 4-bedroom houses, the 39 beachfront houses had a middle of $73,400, against $43,100 for the 218 that are not. That is about 70% more.</p>
+<p>You cannot move your house closer to the water. So the more useful question is what separates the best houses from the middle ones in the same group.</p>
+
+<h2>The top quarter is not winning by being cheaper</h2>
+<p>I took the 3- and 4-bedroom houses that are not beachfront and ranked them by earnings per open night, so a house that blocked more nights is not penalized. Then I compared the top quarter with the middle half (the houses between the bottom quarter and the top quarter), using the typical (median) house in each group.</p>
+<ul>
+<li><strong>3 bedrooms:</strong> the typical top-quarter house charged $313 a night and was booked 61% of its open nights. The typical middle-half house charged $209 and was booked 45%.</li>
+<li><strong>4 bedrooms:</strong> the typical top-quarter house charged $458 a night and was booked 62%. The typical middle-half house charged $290 and was booked 44%.</li>
+</ul>
+<p>So the best-earning houses charged 50% to 60% more a night and still filled more of their nights. This does not prove price is the reason. Other things can play a part, such as finish, photos, reviews and exact location. But as a group, the top quarter did not get there by undercutting on price.</p>
+
+<h2>What I would check if your house sits in the middle</h2>
+<p>This part is my advice, not a finding from the data.</p>
+<ol>
+<li><strong>Work out your own number the same way.</strong> Take the last 12 months of revenue from nightly rates only, before Airbnb or Vrbo take their fees and leaving out cleaning fees, across Airbnb, Vrbo and direct bookings, and divide by the nights you were open. Across all the houses in this data, beachfront included, the middle earned about $95 per open night with 3 bedrooms and $135 with 4. The top quarter starts at about $136 and $200. Every house in this data was open at least 292 nights.</li>
+<li><strong>If you are booked well over half your open nights but earn below the middle, look at your nightly rate first.</strong> I would read busy and below the middle as a sign the rate is low for your house.</li>
+<li><strong>If you are booked well under 40% of your open nights and your nightly rate is at or above the typical top-quarter rate above</strong> ($313 for a 3-bedroom off the beach, $458 for a 4-bedroom off the beach), I would read that as a rate running ahead of what guests will pay for your house. Look at weekdays and the slower months before you cut weekends.</li>
+<li><strong>If both your occupancy and your nightly rate are soft, look at your settings before the house:</strong> base price, minimum price, minimum stay and last-minute discounts.</li>
+</ol>
+<p>The middle house in Galveston is not a bad house. But the gap to the top quarter is large, and among 3- and 4-bedroom houses off the beach, the ones in it charge more, not less.</p>
+<p class="note">Sources: PriceLabs Market Dashboards, Galveston Island Airbnb listings, 12 months ending Nov 30, 2026 (estimates, nightly rate only, before cleaning fees); PriceLabs help pages &ldquo;Market Dashboards: Methodology &amp; Terminology&rdquo; and &ldquo;PriceLabs Market Intel Dashboards Frequently Asked Questions&rdquo;.</p>
+{AUDIT_BOX}
+</div></article>'''
+ARTICLES.insert(0, (slug, title, desc, "Galveston &middot; Market", body))
+
+# Date each article was last changed (Article schema and sitemap). Default: first launch.
+DATES = {"galveston-vacation-house-earnings": "2026-12-14"}
+LATEST = max(DATES.values())
+
 urls = []
 for slug, title, desc, eyebrow, body in ARTICLES:
-    urls.append(page(slug, title, desc, body, article=True))
+    urls.append(page(slug, title, desc, body, article=DATES.get(slug, "2026-12-08")))
 
 cards = "".join(f'<a class="card" href="/{s}/"><p class="eyebrow">{e}</p><h2>{html.escape(t)}</h2><p>{html.escape(d)}</p></a>'
                 for s, t, d, e, _ in ARTICLES)
@@ -226,7 +278,9 @@ urls.insert(0, page("", "Pricing notes for short-term rental owners | Yieldwrigh
 with open(os.path.join(OUT, "sitemap.xml"), "w") as f:
     f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
     for u in urls:
-        f.write(f"  <url><loc>{u}</loc><lastmod>2026-12-08</lastmod></url>\n")
+        s = u[len(SITE) + 1:].strip("/")
+        mod = LATEST if s == "" else DATES.get(s, "2026-12-08")
+        f.write(f"  <url><loc>{u}</loc><lastmod>{mod}</lastmod></url>\n")
     f.write("</urlset>\n")
 with open(os.path.join(OUT, "robots.txt"), "w") as f:
     f.write(f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n")
