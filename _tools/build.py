@@ -255,8 +255,42 @@ body = hero("Galveston &middot; Market", title, "Over the last 12 months, the mi
 </div></article>'''
 ARTICLES.insert(0, (slug, title, desc, "Galveston &middot; Market", body))
 
+# ---------------------------------------------------------------- Valentine's 2027
+slug = "valentines-weekend-2027-pricing"
+title = "Valentine's Day 2027 lands on Presidents' Day weekend"
+desc = "Valentine's Day 2027 is a Sunday, the day before Presidents' Day. What the overlap means for short-term rental demand that weekend."
+body = hero("Holidays &middot; PriceLabs", title, "Valentine's Day overlaps with Presidents' Day weekend in 2027. Valentine's Day is Sunday, February 14, and Presidents' Day is Monday, February 15, so I expect more traffic than usual for that Sunday.") + f'''
+<article><div class="wrap">
+<h2>How the dates line up</h2>
+<ul>
+<li>Friday, February 12 and Saturday, February 13: the start of the long weekend.</li>
+<li>Sunday, February 14: Valentine's Day, and the night before a federal holiday.</li>
+<li>Monday, February 15: Presidents' Day. Federal law sets Washington's Birthday, its official name, on the third Monday in February.</li>
+<li>Tuesday, February 16: a regular weekday again.</li>
+</ul>
+
+<h2>Why that Sunday should be busier than usual</h2>
+<p>A typical Sunday night comes before a workday for many guests. This one comes before a federal holiday, and it is also Valentine's night. Couples planning a Valentine's trip and travelers taking the long weekend are looking at the same dates, so I expect more traffic than usual for that Sunday.</p>
+<p>That is an expectation based on the calendar, not a booking forecast. How much busier it gets will vary by market and by rental.</p>
+
+<h2>How it compares with 2026</h2>
+<p>Valentine's Day fell in Presidents' Day weekend in 2026 too, but on the Saturday. In 2027 it moves to the Sunday. That means February 14, 2026 shows what a Valentine's Saturday did, while February 14, 2027 is a Valentine's Sunday with a holiday the next day.</p>
+
+<h2>How PriceLabs treats dates like these</h2>
+<p>PriceLabs says its default recommendations already factor in day-of-week trends. It also says its algorithm watches booking patterns and occupancy trends in your area, and raises prices automatically when demand for specific dates jumps unexpectedly.</p>
+<p>Day of Week Pricing Adjustments work differently. They are premiums or discounts an owner sets for specific days of the week, and PriceLabs applies them on top of its recommendations. A Sunday discount is written for Sundays in general, and February 14 is not a typical Sunday.</p>
+<p>Minimum stays are a separate setting. PriceLabs describes the default minimum stay as the one that applies to all dates unless another minimum stay rule makes an exception.</p>
+
+<h2>The short version</h2>
+<p>In 2027, Valentine's Day and Presidents' Day weekend overlap, with Valentine's Day on the Sunday and the holiday on the Monday. That gives Sunday, February 14 two reasons to draw more guests than a normal Sunday.</p>
+<p class="note">Sources: 5 U.S.C. 6103, legal public holidays; PriceLabs Help Center articles &ldquo;How PriceLabs Handles Event Pricing?&rdquo;, &ldquo;Setting pricing customizations in PriceLabs&rdquo; and &ldquo;Setting minimum night requirements in PriceLabs&rdquo;. The traffic expectation is my own view, not a market figure.</p>
+{AUDIT_BOX}
+</div></article>'''
+ARTICLES.insert(0, (slug, title, desc, "Holidays &middot; PriceLabs", body))
+
 # Date each article was last changed (Article schema and sitemap). Default: first launch.
-DATES = {"galveston-vacation-house-earnings": "2026-12-14"}
+DATES = {"galveston-vacation-house-earnings": "2026-12-14",
+         "valentines-weekend-2027-pricing": "2026-12-21"}
 LATEST = max(DATES.values())
 
 urls = []
